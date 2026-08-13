@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: client-insight-brief-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false 
+      - key: NEWSAPI_KEY
+        sync: false 
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
+      - key: MAX_ARTICLES
+        value: "10"
+      - key: FRONTEND_ORIGIN
+        sync: false 
+
+  - type: web
+    name: client-insight-brief-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_API_URL
+        sync: false 

@@ -1,0 +1,25 @@
+:root {
+  --ink: #14213d;
+  --paper: #f7f5f0;
+  --panel: #ffffff;
+  --accent: #cb2026;
+  --accent-dark: #9c191e;
+  --line: #e2ddd2;
+  --muted: #6b6558;
+
+  --positive: #2f7a4f;
+  --positive-bg: #eef7f1;
+  --negative: #b23b3b;
+  --negative-bg: #fbeeee;
+  --urgent: #b8720f;
+  --urgent-bg: #fdf3e2;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
